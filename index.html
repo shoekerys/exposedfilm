@@ -676,7 +676,7 @@ const STAR=(sz,fill,pos)=>`<svg class="spin" aria-hidden="true" width="${sz}" he
 let SHAPE='story';try{if(localStorage.getItem('exposed-shape')=='post')SHAPE='post'}catch(e){}
 const POST=()=>SHAPE=='post',CUE=()=>POST()?'SWIPE TO DEVELOP ▸':'TAP TO DEVELOP ▸',SW=()=>POST()?1350:1080,SH=()=>POST()?1800:1920;
 const top=(i,pill,left)=>`<div ${A(.1,`${i==10?'margin-bottom:40px;':'margin-bottom:60px;'}display:flex;justify-content:space-between;align-items:center;${MONO};font-size:26px;letter-spacing:3px`)}><span>${left??'EXPOSED ’'+esc(yy())}</span><span style="background:${pill[0]};color:${pill[1]};padding:10px 22px;border-radius:40px">${pn(i-1)}</span></div>`;
-const foot=(d,r,just)=>`<div ${A(d,`margin-top:70px;display:flex;justify-content:${just||'space-between'};${just?'gap:28px;':''}${MONO};font-size:24px;letter-spacing:3px`)}><span>${just?'':'#EXPOSED'+esc(D.year)+'\u00a0· '}EXPOSEDFILM.ME</span><span>${r}</span></div>`;
+const foot=(d,r,just)=>`<div ${A(d,`margin-top:70px;position:relative;z-index:3;display:flex;justify-content:${just||'space-between'};${just?'gap:28px;':''}${MONO};font-size:24px;letter-spacing:3px`)}><span>${just?'':'#EXPOSED'+esc(D.year)+'\u00a0· '}EXPOSEDFILM.ME</span><span>${r}</span></div>`;
 const BARS=[3,1,2,1,4,1,1,3,2,1,1,4,2,1,3,1,2,2,1,4,1,2,1,3];
 const barcode=h=>`<div style="display:flex;gap:5px;height:${h}px">${BARS.map(w=>`<div style="width:${w*3}px;background:#17130F"></div>`).join('')}</div>`;
 const none=c=>`<div style="font-size:40px;font-weight:600;opacity:.75;color:${c||'inherit'}">Nothing added yet.</div>`;
@@ -886,7 +886,7 @@ function slides(st){
       <div style="flex-grow:1;padding:${lt?14:22}px 30px;display:flex;align-items:center;gap:24px"><span style="${MONO};font-size:28px">${String(i+1).padStart(2,'0')}</span><div style="display:flex;flex-direction:column;gap:6px;flex-grow:1;min-width:0"><span style="font-size:${r.n.length>24?38:44}px;line-height:1;font-weight:900;font-stretch:115%">${esc(r.n)}</span>${r.line?`<span style="font-size:26px;font-weight:600">${esc(r.line)}</span>`:''}</div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0"><span style="font-size:${lt?76:92}px;line-height:.9;font-weight:900;font-stretch:62%;color:#2B44C6">${r.c}</span><span style="${MONO};font-size:26px;letter-spacing:2px">${r.u}</span></div></div></div>`).join('')||(HN?'':none())}</div>
   ${HN?`<div ${A(.46,'background:#F7B500;color:#17130F;border-radius:22px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:28px')}><div style="display:flex;flex-direction:column;gap:10px"><span style="${MONO};font-size:26px;letter-spacing:3px">SELF-DEVELOPED</span><span style="font-size:50px;line-height:1.02;font-weight:900;font-stretch:115%">Home developed</span><span style="font-size:32px;font-weight:600">${pl(HN,hu)}${D.homeNote?' of '+esc(D.homeNote):''}</span></div><span style="font-size:170px;line-height:.85;font-weight:900;font-stretch:62%;color:#E4372B">${HN}</span></div>`:''}
-  ${foot(.58,CUE(),POST()?'':'flex-end')}
+  ${foot(.58,CUE())}
 </div>`;
 
   /* 8 places */
@@ -956,14 +956,14 @@ function slides(st){
   ${foot(.46,CUE())}
 </div>`};
   const sP=POST()?favPost():`<div class="s" style="background:#F26A1B;color:#17130F">
-  ${FILMSTRIP(esc(D.year||''),side||!both?1385:1020)}
+  ${FILMSTRIP(esc(D.year||''),side||!both?1250:1020)}
   ${top(PH+1,['#17130F','#F26A1B'])}
   ${favHead}
   <div ${A(.34,`display:flex;flex-direction:${side?'row':'column'};align-items:center;justify-content:center;gap:24px`)}>${shots.map(([k,l,c])=>{const cap=(D[k].cap||'').trim(),meta=metaOf(k),[w,h]=box[k],cs=side||w<520?34:42;return`<div style="background:#F5ECD7;border-radius:22px;padding:22px 26px ${cap||meta?24:26}px;display:flex;flex-direction:column;gap:16px;width:${w}px">
       <span style="align-self:flex-start;background:${c[0]};color:${c[1]};padding:8px 18px;border-radius:40px;${MONO};font-size:26px;letter-spacing:2px">${l}</span>
       <img src="${D[k].img}" alt="" style="width:${w}px;height:${h}px;display:block;border-radius:10px;object-fit:cover">
       ${cap||meta?`<div style="display:flex;flex-direction:column;gap:6px">${cap?`<span style="font-size:${cap.length>30?cs-6:cs}px;line-height:1.05;font-weight:900;font-stretch:115%">${esc(cap)}</span>`:''}${meta?`<span style="${MONO};font-size:24px;letter-spacing:1px">${esc(meta.toUpperCase()).replace(/(?<!·) /g,'\u00a0')}</span>`:''}</div>`:''}</div>`}).join('')||`<div style="height:900px;width:100%;box-sizing:border-box;border:5px dashed #17130F;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;text-align:center;padding:40px">Add your fav shot and biggest miss in the form.</div>`}</div>
-  ${foot(.46,CUE(),POST()?'':'flex-end')}
+  ${foot(.46,CUE())}
 </div>`;
   const out=[s1,s2,s3,s4,s5,s6,s7,s8,sP,s9];return POST()?out.map(h=>h.replace('<div class="s"','<div class="s post"')):out}
 
