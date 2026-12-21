@@ -1,6 +1,6 @@
 # Exposed — your year on film
 
-Spotify Wrapped, but for film photography. Type in your year of analog shooting and get up to ten Instagram Story slides (1080×1920) in a bold retro film-box style, ready to download as PNGs.
+Spotify Wrapped, but for film photography. Type in your year of analog shooting and get up to ten slides in a bold retro film-box style, as Instagram Stories or as a feed carousel, ready to download as PNGs.
 
 **Live site:** [exposedfilm.me](https://exposedfilm.me)
 
@@ -9,12 +9,21 @@ Spotify Wrapped, but for film photography. Type in your year of analog shooting 
 ## What it does
 
 - **Exposed tab:** add the cameras, film, labs and places from your year, plus an optional fav shot and biggest miss. The slides update as you type, and you can remove any slide you don't want.
-- **Two sizes:** download your slides as Stories (9:16) or as a feed carousel (3:4).
+- **Stories or feed posts:** switch between Story slides (9:16) and feed posts (3:4) above the Download button. The preview, Play and downloads all follow your choice.
 - **Film log tab:** log each roll, sheet or instant pack as you shoot it: format, date, stock, ISO, film type, frames, camera, lab, place, shop, status and notes. At the end of the year, one button fills in the Exposed tab from your log.
 - **Any format:** 110, APS, half-frame, 126, disposables, 35mm, 127, 120, 220, 620, Instax Mini, Square and Wide, Polaroid, peel-apart, 4×5, 5×7, 8×10, Super 8, 16mm, plus your own custom formats.
 - **Any film type:** colour negative, slide (E-6), black and white, infrared, redscale, cine (ECN-2) and experimental. Typing a known stock sets its type and ISO.
 - **Backups:** download your film log as a JSON backup or CSV, and import it again on another device.
 - **Light and dark mode**, and UK or US spelling on the slides.
+
+## Slide sizes
+
+| Size | Pixels | Made for |
+|---|---|---|
+| Story (9:16) | 1080 × 1920 | Instagram Stories. Text stays clear of Instagram's name bar at the top and reply bar at the bottom. Footers say "Tap to develop". |
+| Feed post (3:4) | 1080 × 1440 | A carousel post on your feed. Fills the 3:4 profile grid tile with nothing cropped. Footers say "Swipe to develop". |
+
+Feed posts download as `exposed-2026-post-01.png` and so on, so they don't mix with your Story downloads.
 
 ## Privacy
 
