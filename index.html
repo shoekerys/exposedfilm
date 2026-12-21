@@ -367,6 +367,13 @@ input[data-pk$='.film'],input[data-pk$='.cam']{padding-right:36px;background-ima
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
 .frame{flex:none;width:min(300px,72vw);aspect-ratio:9/16;scroll-snap-align:center;border-radius:14px;overflow:hidden;position:relative}
 .frame>.s{position:absolute;top:0;left:0;transform-origin:0 0;transform:scale(var(--k,.27))}
+.strip.post .frame{aspect-ratio:3/4}
+.shape{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:2px solid var(--line);border-radius:14px}
+.shape button{min-height:44px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.shape button small{font-weight:600;color:var(--mute);margin-left:4px}
+.shape button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.shape button[aria-checked=true] small{color:inherit;opacity:.75}
+.shape button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 .pv .nav{display:flex;gap:8px;margin-bottom:14px}
 .pv .nav .btn{flex:1}
 .out{display:grid;gap:8px}
@@ -406,6 +413,7 @@ input[data-pk$='.film'],input[data-pk$='.cam']{padding-right:36px;background-ima
   
   <div class="chips" id="chips" role="group" aria-label="Slides to include"></div>
   <div class="out">
+    <div class="shape" id="shape" role="radiogroup" aria-label="Slide size"><button type="button" role="radio" data-shape="story" aria-checked="true">Story <small>9:16</small></button><button type="button" role="radio" data-shape="post" aria-checked="false">Feed post <small>3:4</small></button></div>
     <button class="btn solid" id="dlZip">Download PNGs</button>
     <button class="tglink" id="tgl">Remove this slide</button>
     <div class="prog" id="prog"><i></i></div>
@@ -481,6 +489,7 @@ input[data-pk$='.film'],input[data-pk$='.cam']{padding-right:36px;background-ima
 .close{position:absolute;bottom:16px;right:14px;z-index:4;min-height:44px;min-width:44px;border-radius:22px;border:0;background:rgba(0,0,0,.55);color:#fff;font-weight:900}
 .tap{position:absolute;top:0;bottom:0;z-index:2;border:0;background:transparent}
 .s{width:1080px;height:1920px;box-sizing:border-box;padding:170px 70px 180px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-family:Archivo,sans-serif;position:relative;color:#17130F}
+.s.post{width:1350px;height:1800px;padding:80px}
 .s h1,.s p{font-family:inherit}
 .s *{box-sizing:content-box;min-width:auto}
 .s{line-height:normal;letter-spacing:normal;text-align:left;text-wrap:balance}
@@ -664,6 +673,8 @@ const MONO="font-family:'Space Mono',monospace;font-weight:700";
 const lab=f=>f.label.replace(/ \(.*\)$/,'');
 const A=(d,extra='')=>`class="a" style="animation-delay:${d}s;position:relative;${extra}"`;
 const STAR=(sz,fill,pos)=>`<svg class="spin" aria-hidden="true" width="${sz}" height="${sz}" viewBox="0 0 24 24" style="position:absolute;${pos}"><path d="M12 0C12.8 8 16 11.2 24 12C16 12.8 12.8 16 12 24C11.2 16 8 12.8 0 12C8 11.2 11.2 8 12 0Z" fill="${fill}"/></svg>`;
+let SHAPE='story';try{if(localStorage.getItem('exposed-shape')=='post')SHAPE='post'}catch(e){}
+const POST=()=>SHAPE=='post',CUE=()=>POST()?'SWIPE TO DEVELOP ▸':'TAP TO DEVELOP ▸',SW=()=>POST()?1350:1080,SH=()=>POST()?1800:1920;
 const top=(i,pill,left)=>`<div ${A(.1,`${i==10?'margin-bottom:40px;':'margin-bottom:60px;'}display:flex;justify-content:space-between;align-items:center;${MONO};font-size:26px;letter-spacing:3px`)}><span>${left??'EXPOSED ’'+esc(yy())}</span><span style="background:${pill[0]};color:${pill[1]};padding:10px 22px;border-radius:40px">${pn(i-1)}</span></div>`;
 const foot=(d,r,just)=>`<div ${A(d,`margin-top:70px;display:flex;justify-content:${just||'space-between'};${just?'gap:28px;':''}${MONO};font-size:24px;letter-spacing:3px`)}><span>${just?'':'#EXPOSED'+esc(D.year)+'\u00a0· '}EXPOSEDFILM.ME</span><span>${r}</span></div>`;
 const BARS=[3,1,2,1,4,1,1,3,2,1,1,4,2,1,3,1,2,2,1,4,1,2,1,3];
@@ -720,7 +731,7 @@ function slides(st){
     ${second?`<div style="width:200px;height:200px;border-radius:50%;background:#2B44C6;color:#F5ECD7;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);flex-shrink:0;border:6px solid #F5ECD7;margin-left:-46px;margin-top:90px"><span style="font-size:${String(second[0]).length>3?70:92}px;font-weight:900;font-stretch:62%;line-height:.9">${second[0]}</span><span style="font-size:26px;font-weight:800;font-stretch:125%;letter-spacing:2px">${second[1]}</span></div>`:''}</div>
     <div style="background:#17130F;color:#F5ECD7;padding:32px 36px;display:flex;flex-direction:column;gap:10px;border-radius:14px"><span style="${MONO};font-size:26px;letter-spacing:3px;color:#F7B500">FORMATS LOADED</span><span style="font-size:${F.length<=5?46:F.length<=7?38:32}px;font-weight:800;font-stretch:110%;line-height:1.1">${fl||'—'}</span></div>
   </div>
-  <div ${A(.46,'display:flex;justify-content:space-between;align-items:flex-end')}><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:52px;font-weight:900;font-stretch:125%">${H}</span><span style="${MONO};font-size:24px;letter-spacing:3px">TAP TO DEVELOP ▸</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${barcode(84)}<span style="${MONO};font-size:20px;letter-spacing:3px">EXPOSEDFILM.ME</span></div></div>
+  <div ${A(.46,'display:flex;justify-content:space-between;align-items:flex-end')}><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:52px;font-weight:900;font-stretch:125%">${H}</span><span style="${MONO};font-size:24px;letter-spacing:3px">${CUE()}</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${barcode(84)}<span style="${MONO};font-size:20px;letter-spacing:3px">EXPOSEDFILM.ME</span></div></div>
 </div>`;
 
   /* 2 rolls */
@@ -745,7 +756,7 @@ function slides(st){
   ${st.rolls?`<p ${A(.46,'margin:0;font-size:42px;line-height:1.3;font-weight:600;text-wrap:pretty')}>Give or take a few blank frames.</p>`:''}
   <div ${A(.58,'margin-top:62px;display:flex;flex-direction:column;gap:22px')}>
     <div style="display:flex;flex-direction:column;gap:8px;margin:0 -70px"><div style="height:16px;background:#F26A1B"></div><div style="height:16px;background:#E4372B"></div><div style="height:16px;background:#B8318A"></div><div style="height:16px;background:#2B44C6"></div></div>
-    <div style="display:flex;justify-content:space-between;${MONO};font-size:24px;letter-spacing:3px"><span>#EXPOSED${yr}\u00a0· EXPOSEDFILM.ME</span><span>TAP TO DEVELOP ▸</span></div>
+    <div style="display:flex;justify-content:space-between;${MONO};font-size:24px;letter-spacing:3px"><span>#EXPOSED${yr}\u00a0· EXPOSEDFILM.ME</span><span>${CUE()}</span></div>
   </div>
 </div>`;
 
@@ -776,7 +787,7 @@ function slides(st){
     <p style="margin:8px 0 0;font-size:40px;font-weight:600">${tf?`Most-loaded: <b style="font-weight:900">${esc(lab(tf))}</b>, with ${pl(tf.qty,tf.unit)}`:'&nbsp;'}</p>
   </div>
   <div ${A(.34,F.length>6?'':'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px')}>${!F.length?none('#F5ECD7'):F.length>6?list3:ord.map(fcard).join('')+(wide?wrow(wide):'')}</div>
-  ${foot(.46,'TAP TO DEVELOP ▸')}
+  ${foot(.46,CUE())}
 </div>`;
 
   /* 4 cameras */
@@ -802,7 +813,7 @@ function slides(st){
       <div style="width:200px;flex-shrink:0;display:flex;flex-direction:column">${fs.map(g=>{const L=lab(g);return`<div style="flex:1;background:${CC[g.k][0]};color:${CC[g.k][1]};display:flex;align-items:center;padding:${m?'10px':'0'} 24px;box-sizing:border-box;font-size:${(lw(L)>7?28:/ /.test(L)?34:40)-(m?4:0)}px;line-height:1;font-weight:900;font-stretch:${lw(L)>7?100:/ /.test(L)?115:125}%;font-style:italic">${esc(L)}</div>`}).join('')}</div>
       <div style="flex-grow:1;padding:${tight?12:18}px 28px;display:flex;flex-direction:column;gap:4px">${x.names.length>1?`<div style="display:flex;flex-wrap:wrap;gap:10px">${x.names.map(n=>`<span style="border:3px solid #17130F;border-radius:40px;padding:6px 18px;font-size:${tight?24:28}px;font-weight:800">${esc(n)}</span>`).join('')}</div>`:`<span style="font-size:${tight?40:50}px;line-height:1;font-weight:900;font-stretch:115%">${esc(x.names[0])}</span>`}
         <span style="${MONO};font-size:26px;letter-spacing:1px${x.names.length>1?';margin-top:6px':''}">${x.also?esc([x,...x.also].map(y=>`${y.f.qty} ${unitW(y.f)}`.replace(' ','\u00a0')).join('\u00a0· ')):meta(x)}</span>${x.also?(n=>n.length?`<span style="${MONO};font-size:26px;letter-spacing:1px">${esc(n.join('\u00a0· ').toUpperCase())}</span>`:'')([...new Set(x.rows.map(c=>(c.note||'').trim()).filter(Boolean))]):''}</div></div>`}).join('')||none()}${camMore.length?`<div style="font-size:30px;font-weight:700;padding:4px 6px">+ ${pl(camMore.reduce((t,x)=>t+x.names.length,0),'more camera')} on ${esc(andList(camMore.map(x=>lab(x.f))))}</div>`:''}</div>
-  ${foot(.58,'TAP TO DEVELOP ▸')}
+  ${foot(.58,CUE())}
 </div>`;
 
   /* 5 colour vs b&w, or film types */
@@ -825,13 +836,13 @@ function slides(st){
   <div ${A(.22,'display:flex;flex-direction:column;gap:18px')}><h1 style="margin:0;font-size:150px;line-height:.9;font-weight:900;font-stretch:125%;font-style:italic;letter-spacing:-3px"><span style="color:#F7B500">${sp('COLOUR','COLOR')}</span> OR B&amp;W?</h1><p style="margin:0;font-size:38px;font-weight:600">${st.total?`All ${st.total} frames, split by ${sp('colour','color')}.`:'&nbsp;'}</p></div>
   <div ${A(.34,'display:flex;gap:28px;height:760px')}>${panel(sp('COLOUR','COLOR'),col,['#F7B500','#F26A1B','#E4372B','#B8318A','#2B44C6','#12855A'],'#E4372B')}${panel('B&amp;W',bw,['#F5ECD7','#C9C2B6','#9A938A','#6E6861','#46413C','#2A2622'],'#17130F')}</div>
   <p ${A(.46,'margin:0;font-size:50px;line-height:1.15;font-weight:800;font-stretch:110%')}>${cap||'&nbsp;'}</p>
-  ${foot(.58,'TAP TO DEVELOP ▸')}
+  ${foot(.58,CUE())}
 </div>`:`<div class="s" style="background:#17130F;color:#F5ECD7">
   ${top(5,['#F5ECD7','#17130F'])}
   <div ${A(.22,'display:flex;flex-direction:column;gap:18px')}><h1 style="margin:0;font-size:150px;line-height:.9;font-weight:900;font-stretch:125%;font-style:italic;letter-spacing:-3px"><span style="color:#F7B500">FILM</span> TYPES</h1><p style="margin:0;font-size:40px;font-weight:600">Mostly <b style="font-weight:900;color:#F7B500">${esc(tl.l.toLowerCase())}</b>, across ${pl(nt,'kind')} of film, ${st.total} frames in all.</p></div>
   <div ${A(.34,'display:flex;height:160px;border-radius:20px;overflow:hidden')}>${st.types.map(t=>`<div style="flex:${t.fr};background:${t.c}"></div>`).join('')}</div>
   <div ${A(.46,`display:flex;flex-direction:column;gap:${nt>5?12:16}px`)}>${st.types.map(t=>`<div style="background:#F5ECD7;color:#17130F;border-radius:16px;overflow:hidden;display:flex;align-items:stretch"><div style="width:26px;background:${t.c};flex-shrink:0"></div><div style="flex-grow:1;padding:${nt>5?16:22}px 30px;display:flex;align-items:center;gap:24px"><div style="display:flex;flex-direction:column;gap:6px;flex-grow:1"><span style="font-size:${nt>5?38:44}px;line-height:1;font-weight:900;font-stretch:115%">${esc(t.l)}</span><span style="${MONO};font-size:26px;letter-spacing:2px">${pl(t.fr,'frame').toUpperCase()}</span></div><span style="font-size:${nt>5?76:92}px;line-height:.9;font-weight:900;font-stretch:62%;color:#2B44C6">${pc(t)}%</span></div></div>`).join('')}</div>
-  ${foot(.58,'TAP TO DEVELOP ▸')}
+  ${foot(.58,CUE())}
 </div>`;
 
   /* 6 stocks */
@@ -858,7 +869,7 @@ function slides(st){
   <div ${A(.46,`display:flex;flex-direction:column;gap:${gg}px`)}>${groups.map(({f,items})=>`<div style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;justify-content:space-between;${MONO};font-size:26px;letter-spacing:3px;color:#F7B500;padding-bottom:6px;border-bottom:2px solid #3A342E"><span>ON ${esc(lab(f).toUpperCase())}</span><span>${f.qty} ${unitW(f)}</span></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px">${items.slice(0,CAP).map(s=>{const c=tagCol(s.type);return`<span style="background:${c[0]};color:${c[1]};border-radius:40px;padding:${tg>26?6:5}px ${tg>26?20:16}px;font-size:${tg}px;font-weight:800">${esc(s.name)}${s.n>1?' ×'+s.n:''}</span>`}).join('')}${items.length>CAP?`<span style="border:3px solid #F5ECD7;border-radius:40px;padding:${tg>26?3:2}px ${tg>26?17:13}px;font-size:${tg}px;font-weight:800">+${items.length-CAP} more</span>`:''}</div></div>`).join('')||none()}${gMore.length?`<div style="font-size:30px;font-weight:700;color:#F7B500">+ ${pl(gMore.reduce((t,g)=>t+g.items.length,0),'more stock')} on ${esc(andList(gMore.map(g=>lab(g.f))))}</div>`:''}</div>
-  ${twoTone?foot(.58,'TAP TO DEVELOP ▸'):`<div ${A(.52,`display:flex;flex-wrap:wrap;gap:10px 26px;${MONO};font-size:26px;letter-spacing:2px`)}>${used.map(k=>`<span style="display:inline-flex;align-items:center;gap:10px"><i style="width:22px;height:22px;border-radius:50%;background:${tagCol(k)[0]};display:inline-block"></i>${esc(SHORT[k].toUpperCase())}</span>`).join('')}</div>`+foot(.58,'TAP TO DEVELOP ▸')}
+  ${twoTone?foot(.58,CUE()):`<div ${A(.52,`display:flex;flex-wrap:wrap;gap:10px 26px;${MONO};font-size:26px;letter-spacing:2px`)}>${used.map(k=>`<span style="display:inline-flex;align-items:center;gap:10px"><i style="width:22px;height:22px;border-radius:50%;background:${tagCol(k)[0]};display:inline-block"></i>${esc(SHORT[k].toUpperCase())}</span>`).join('')}</div>`+foot(.58,CUE())}
 </div>`;
 
   /* 7 labs */
@@ -875,7 +886,7 @@ function slides(st){
       <div style="flex-grow:1;padding:${lt?14:22}px 30px;display:flex;align-items:center;gap:24px"><span style="${MONO};font-size:28px">${String(i+1).padStart(2,'0')}</span><div style="display:flex;flex-direction:column;gap:6px;flex-grow:1;min-width:0"><span style="font-size:${r.n.length>24?38:44}px;line-height:1;font-weight:900;font-stretch:115%">${esc(r.n)}</span>${r.line?`<span style="font-size:26px;font-weight:600">${esc(r.line)}</span>`:''}</div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0"><span style="font-size:${lt?76:92}px;line-height:.9;font-weight:900;font-stretch:62%;color:#2B44C6">${r.c}</span><span style="${MONO};font-size:26px;letter-spacing:2px">${r.u}</span></div></div></div>`).join('')||(HN?'':none())}</div>
   ${HN?`<div ${A(.46,'background:#F7B500;color:#17130F;border-radius:22px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:28px')}><div style="display:flex;flex-direction:column;gap:10px"><span style="${MONO};font-size:26px;letter-spacing:3px">SELF-DEVELOPED</span><span style="font-size:50px;line-height:1.02;font-weight:900;font-stretch:115%">Home developed</span><span style="font-size:32px;font-weight:600">${pl(HN,hu)}${D.homeNote?' of '+esc(D.homeNote):''}</span></div><span style="font-size:170px;line-height:.85;font-weight:900;font-stretch:62%;color:#E4372B">${HN}</span></div>`:''}
-  ${foot(.58,'TAP TO DEVELOP ▸','flex-end')}
+  ${foot(.58,CUE(),POST()?'':'flex-end')}
 </div>`;
 
   /* 8 places */
@@ -895,7 +906,7 @@ function slides(st){
     <svg aria-hidden="true" width="340" height="340" viewBox="0 0 200 200" fill="none" stroke="#F7B500" stroke-width="4" style="flex-shrink:0"><circle cx="100" cy="100" r="94"/><ellipse cx="100" cy="100" rx="40" ry="94"/><ellipse cx="100" cy="100" rx="72" ry="94"/><line x1="100" y1="6" x2="100" y2="194"/><line x1="6" y1="100" x2="194" y2="100"/><path d="M20 55 Q100 75 180 55"/><path d="M20 145 Q100 125 180 145"/></svg>
   </div>
   <div ${A(.46,'background:#F5ECD7;color:#17130F;border-radius:22px;padding:10px 40px')}>${pls.map((p,i)=>{const nm=(p.name||p.country||'').trim(),s=psub(p);return`<div style="display:flex;align-items:center;gap:28px;padding:${pp}px 0;${i<pls.length-1?'border-bottom:2px solid #D8CDB6':''}">${pin}<div style="display:flex;flex-direction:column;gap:6px;flex-grow:1;min-width:0"><span style="font-size:${nm.length>12?54:68}px;line-height:1;font-weight:900;font-stretch:115%">${esc(nm)}</span>${s?`<span style="font-size:30px;font-weight:600">${esc(s)}</span>`:''}</div><span style="font-size:40px;font-weight:800;flex-shrink:0">${pl(num(p.n),'roll')}</span></div>`}).join('')||`<div style="padding:30px 0">${none()}</div>`}</div>
-  ${foot(.58,'TAP TO DEVELOP ▸')}
+  ${foot(.58,CUE())}
 </div>`;
 
   /* 9 share card */
@@ -910,7 +921,7 @@ function slides(st){
     st.shots&&prim.w!='SHOTS'?[esc((instL||'instant').toUpperCase()),pl(st.shots,'shot'),['#17130F','#F5ECD7']]:st.topCam?['MOST USED CAMERA',st.topCam.name,['#17130F','#F5ECD7']]:['FRAMES',String(st.total),['#17130F','#F5ECD7']]];
   const s9=`<div class="s" style="background:#F5ECD7;color:#17130F;padding:0">
   <div class="f" style="display:flex;flex-direction:column"><div style="height:22px;background:#F7B500"></div><div style="height:22px;background:#F26A1B"></div><div style="height:22px;background:#E4372B"></div><div style="height:22px;background:#B8318A"></div><div style="height:22px;background:#2B44C6"></div></div>
-  <div style="flex-grow:1;padding:56px 70px 250px;display:flex;flex-direction:column;justify-content:space-between">
+  <div style="flex-grow:1;padding:${POST()?'60px 80px 170px':'56px 70px 250px'};display:flex;flex-direction:column;justify-content:space-between">
     ${top(10,['#17130F','#F5ECD7'])}
     <div ${A(.22,'display:flex;flex-direction:column;gap:6px')}><h1 style="margin:0;font-size:96px;line-height:.92;font-weight:900;font-stretch:125%;font-style:italic;letter-spacing:-2px;word-spacing:.12em">MY YEAR<br>ON FILM</h1>
       <div style="display:flex;align-items:flex-end;gap:24px"><span style="font-size:${String(prim.n).length>2?300:380}px;line-height:.8;font-weight:900;font-stretch:62%;color:#E4372B;letter-spacing:-8px">${prim.n}</span><span style="font-size:84px;line-height:1;font-weight:900;font-stretch:125%;padding-bottom:14px">${prim.lw}</span></div>
@@ -931,17 +942,30 @@ function slides(st){
     const sw=(FULL-24)/2-PAD,sd={[k1]:fitBox(ar(k1),sw,AREA-OH(k1,1)),[k2]:fitBox(ar(k2),sw,AREA-OH(k2,1))};
     const mn=b=>Math.min(...Object.values(b).map(([w,h])=>w*h));side=mn(sd)>mn(st);box=side?sd:st}
   else if(shots.length){const k=shots[0][0];box[k]=fitBox(ar(k),FULL-PAD,AREA-OH(k))}
-  const sP=`<div class="s" style="background:#F26A1B;color:#17130F">
+  const favHead=`<div ${A(.22,'display:flex;flex-direction:column;gap:14px')}>${STAR(110,'#F7B500','right:10px;bottom:-56px')}${STAR(48,'#17130F','right:136px;bottom:-14px')}<h1 style="margin:0;font-size:128px;line-height:.9;font-weight:900;font-stretch:125%;font-style:italic;letter-spacing:-3px">${both?'FAV &amp; MISS':shots[0]?.[0]=='worst'?'BIGGEST MISS':'FAV SHOT'}</h1><p style="margin:0;font-size:40px;font-weight:600">${both?'The keeper, and the one that got away.':shots[0]?.[0]=='worst'?'Not every frame makes it.':sp('My favourite frame of the year.','My favorite frame of the year.')}</p></div>`;
+  const favPost=()=>{const cards=shots.map(([k,l,c],j)=>{const cap=(D[k].cap||'').trim(),meta=metaOf(k),w=both?500:640,a=ar(k),h=Math.round(Math.min(Math.max(w/a,w*.75),w*1.25)),cs=cap.length>30?34:38;
+      return`<div style="background:#F5ECD7;color:#17130F;border-radius:24px;padding:24px 28px 28px;display:flex;flex-direction:column;gap:18px;width:${w}px;flex:none;transform:rotate(${j?2:-2.5}deg);box-shadow:0 22px 48px rgba(23,19,15,.28)${j?';margin-top:56px':''}">
+      <span style="align-self:flex-start;background:${c[0]};color:${c[1]};padding:9px 20px;border-radius:40px;${MONO};font-size:28px;letter-spacing:2px">${l}</span>
+      <img src="${D[k].img}" alt="" style="width:${w}px;height:${h}px;display:block;border-radius:12px;object-fit:cover">
+      ${cap||meta?`<div style="display:flex;flex-direction:column;gap:8px">${cap?`<span style="font-size:${cs}px;line-height:1.06;font-weight:900;font-stretch:115%;text-wrap:balance">${esc(cap)}</span>`:''}${meta?`<span style="${MONO};font-size:26px;letter-spacing:1px">${esc(meta.toUpperCase()).replace(/(?<!·) /g,'\u00a0')}</span>`:''}</div>`:''}</div>`}).join('');
+    return`<div class="s" style="background:#F26A1B;color:#17130F">
+  ${FILMSTRIP(esc(D.year||''),1180)}
+  ${top(PH+1,['#17130F','#F26A1B']).replace('margin-bottom:60px;','margin-bottom:40px;')}
+  ${favHead}
+  <div ${A(.34,'display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:30px;position:relative;z-index:2')}>${cards||`<div style="height:900px;width:100%;box-sizing:border-box;border:5px dashed #17130F;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;text-align:center;padding:40px">Add your fav shot and biggest miss in the form.</div>`}</div>
+  ${foot(.46,CUE())}
+</div>`};
+  const sP=POST()?favPost():`<div class="s" style="background:#F26A1B;color:#17130F">
   ${FILMSTRIP(esc(D.year||''),side||!both?1385:1020)}
   ${top(PH+1,['#17130F','#F26A1B'])}
-  <div ${A(.22,'display:flex;flex-direction:column;gap:14px')}>${STAR(110,'#F7B500','right:10px;bottom:-56px')}${STAR(48,'#17130F','right:136px;bottom:-14px')}<h1 style="margin:0;font-size:128px;line-height:.9;font-weight:900;font-stretch:125%;font-style:italic;letter-spacing:-3px">${both?'FAV &amp; MISS':shots[0]?.[0]=='worst'?'BIGGEST MISS':'FAV SHOT'}</h1><p style="margin:0;font-size:40px;font-weight:600">${both?'The keeper, and the one that got away.':shots[0]?.[0]=='worst'?'Not every frame makes it.':sp('My favourite frame of the year.','My favorite frame of the year.')}</p></div>
+  ${favHead}
   <div ${A(.34,`display:flex;flex-direction:${side?'row':'column'};align-items:center;justify-content:center;gap:24px`)}>${shots.map(([k,l,c])=>{const cap=(D[k].cap||'').trim(),meta=metaOf(k),[w,h]=box[k],cs=side||w<520?34:42;return`<div style="background:#F5ECD7;border-radius:22px;padding:22px 26px ${cap||meta?24:26}px;display:flex;flex-direction:column;gap:16px;width:${w}px">
       <span style="align-self:flex-start;background:${c[0]};color:${c[1]};padding:8px 18px;border-radius:40px;${MONO};font-size:26px;letter-spacing:2px">${l}</span>
       <img src="${D[k].img}" alt="" style="width:${w}px;height:${h}px;display:block;border-radius:10px;object-fit:cover">
       ${cap||meta?`<div style="display:flex;flex-direction:column;gap:6px">${cap?`<span style="font-size:${cap.length>30?cs-6:cs}px;line-height:1.05;font-weight:900;font-stretch:115%">${esc(cap)}</span>`:''}${meta?`<span style="${MONO};font-size:24px;letter-spacing:1px">${esc(meta.toUpperCase()).replace(/(?<!·) /g,'\u00a0')}</span>`:''}</div>`:''}</div>`}).join('')||`<div style="height:900px;width:100%;box-sizing:border-box;border:5px dashed #17130F;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;text-align:center;padding:40px">Add your fav shot and biggest miss in the form.</div>`}</div>
-  ${foot(.46,'TAP TO DEVELOP ▸','flex-end')}
+  ${foot(.46,CUE(),POST()?'':'flex-end')}
 </div>`;
-  return[s1,s2,s3,s4,s5,s6,s7,s8,sP,s9]}
+  const out=[s1,s2,s3,s4,s5,s6,s7,s8,sP,s9];return POST()?out.map(h=>h.replace('<div class="s"','<div class="s post"')):out}
 
 /* ---------- preview ---------- */
 let cur=[];
@@ -950,7 +974,7 @@ function drawSlides(){const st_=stats();cur=slides(st_);drawStatus(st_);
   $('strip').innerHTML=cur.map((h,i)=>{const off=!kept().includes(i);return`<div class="frame${off?' off':''}" role="img" aria-label="${esc(NAMES[i])}${off?', '+lab_(i).toLowerCase():''}">${h}${off?`<span class="offlab">${lab_(i)}</span>`:''}</div>`}).join('');
   $('chips').innerHTML=NAMES.map((n,i)=>need(i)?`<button data-s="${i}" class="need" aria-pressed="false" disabled title="Add ${need(i)} in the form first">${i==PH?'📷':'＋'} ${esc(n)}</button>`:`<button data-s="${i}" aria-pressed="${!D.off.includes(i)}">${esc(n)}</button>`).join('');
   const n=kept().length,ready=st_.rows.length>0||hasPh(),lbl=!ready?'Add a film first':n?`Download ${n} PNG${n==1?'':'s'}`:'No slides selected';$('dlZip').textContent=lbl;$('mDl').textContent=!ready?'Add a film first':n?`Download ${n} PNG${n==1?'':'s'}`:'No slides';$('mDl').disabled=!n||!ready;$('dlZip').disabled=!n||!ready;$('dlZip').title=ready?'':'Add at least one film with a roll count to make your slides';$('play').disabled=!n;syncTgl();scale()}
-function scale(){const f=document.querySelector('.frame');if(f)$('strip').style.setProperty('--k',f.clientWidth/1080)}
+function scale(){const f=document.querySelector('.frame');if(f)$('strip').style.setProperty('--k',f.clientWidth/SW())}
 const ro=new ResizeObserver(scale);ro.observe($('strip'));
 const idx=()=>{const s=$('strip'),w=(s.querySelector('.frame')?.clientWidth||300)+12;return Math.max(0,Math.min(9,Math.round(s.scrollLeft/w)))};
 const step=d=>{const s=$('strip'),w=(s.querySelector('.frame')?.clientWidth||300)+12;s.scrollTo({left:(idx()+d)*w,behavior:'smooth'})};
@@ -966,7 +990,7 @@ document.body.dataset.m='edit';
 
 /* ---------- story playback ---------- */
 let pi=0,raf,ps,pk=[];
-function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920),st=$('stage');st.style.width=1080*k+'px';st.style.height=1920*k+'px';const s=st.querySelector('.s');if(s)s.style.transform=`scale(${k})`}
+function fit(){const k=Math.min(innerWidth/SW(),innerHeight/SH()),st=$('stage');st.style.width=SW()*k+'px';st.style.height=SH()*k+'px';const s=st.querySelector('.s');if(s)s.style.transform=`scale(${k})`}
 function show(i){if(i<0)i=0;if(i>=pk.length){closeP();return}pi=i;const st=$('stage');st.querySelector('.s')?.remove();st.classList.remove('go');void st.offsetWidth;st.insertAdjacentHTML('afterbegin',cur[pk[i]]);st.classList.add('go');fit();
   $('bars').innerHTML=pk.map((_,j)=>`<i><b style="width:${j<i?100:0}%"></b></i>`).join('');ps=performance.now();cancelAnimationFrame(raf);tick()}
 function tick(){const t=(performance.now()-ps)/6000,b=$('bars').children[pi]?.firstChild;if(b)b.style.width=Math.min(100,t*100)+'%';if(t>=1)return show(pi+1);raf=requestAnimationFrame(tick)}
@@ -980,14 +1004,14 @@ addEventListener('resize',()=>{if($('playV').classList.contains('on'))fit()});
 const note=t=>$('outNote').textContent=t;
 const bar=p=>{$('prog').style.display=p==null?'none':'block';$('prog').firstChild.style.width=(p||0)*100+'%'};
 const UA=navigator.userAgent,WK=/AppleWebKit/i.test(UA)&&!/Chrome|Chromium|Edg|OPR|Android/i.test(UA);
-async function png(i){const r=$('render');r.innerHTML=cur[i];await document.fonts.ready;
+async function png(i){const r=$('render');r.style.width=SW()+'px';r.style.height=SH()+'px';r.innerHTML=cur[i];await document.fonts.ready;
   const imgs=[...r.querySelectorAll('img')];await Promise.all(imgs.map(im=>im.decode?im.decode().catch(()=>{}):null));
-  const el=r.firstElementChild,opt={width:1080,height:1920,pixelRatio:1,cacheBust:false};
+  const el=r.firstElementChild,opt={width:SW(),height:SH(),pixelRatio:1080/SW(),cacheBust:false};
   // Safari often paints photos and fonts only on a second or third pass, so warm it up first
   let passes=(WK?2:1)+(imgs.length?1:0),blob;
   while(passes--)blob=await htmlToImage.toBlob(el,opt);
   return blob}
-const nm=i=>`exposed-${D.year||'year'}-${String(kept().indexOf(i)+1).padStart(2,'0')}.png`;
+const nm=i=>`exposed-${D.year||'year'}-${POST()?'post-':''}${String(kept().indexOf(i)+1).padStart(2,'0')}.png`;
 let made=[],zipUrl='',lastBtn=null;
 function closeReady(){$('ready').hidden=true;made.forEach(f=>URL.revokeObjectURL(f.url));if(zipUrl)URL.revokeObjectURL(zipUrl);made=[];zipUrl='';lastBtn&&lastBtn.focus()}
 async function openReady(files){made=files;const one=files.length==1;
@@ -995,7 +1019,7 @@ async function openReady(files){made=files;const one=files.length==1;
   $('rgrid').innerHTML=files.map((f,j)=>`<a href="${f.url}" download="${f.name}" aria-label="Download slide ${j+1}"><img src="${f.url}" alt="Slide ${j+1}"></a>`).join('');
   const dl=$('rDl');
   if(one){dl.href=files[0].url;dl.download=files[0].name;dl.textContent='Download PNG'}
-  else{note('Packing the zip…');const z=new JSZip();files.forEach(f=>z.file(f.name,f.blob));zipUrl=URL.createObjectURL(await z.generateAsync({type:'blob'}));dl.href=zipUrl;dl.download=`exposed-${D.year||'year'}.zip`;dl.textContent='Download all (.zip)'}
+  else{note('Packing the zip…');const z=new JSZip();files.forEach(f=>z.file(f.name,f.blob));zipUrl=URL.createObjectURL(await z.generateAsync({type:'blob'}));dl.href=zipUrl;dl.download=`exposed-${D.year||'year'}${POST()?'-posts':''}.zip`;dl.textContent='Download all (.zip)'}
   const fl=files.map(f=>new File([f.blob],f.name,{type:'image/png'}));
   let canShare=false;try{canShare=!!(navigator.canShare&&navigator.share&&navigator.canShare({files:fl}))}catch(e){}
   const sh=$('rShare');sh.hidden=!canShare;$('rTip').hidden=!(canShare&&matchMedia('(pointer:coarse)').matches);sh.innerHTML=`<span aria-hidden="true">↗</span> ${one?'Share':'Share all '+files.length}`;dl.className=canShare?'btn':'btn solid';
@@ -1109,6 +1133,14 @@ $('mSwap').onclick=()=>document.querySelector(`.mode [data-m=${document.body.dat
 $('mDl').onclick=()=>$('dlZip').click();
 
 applySp();drawForm();drawSlides();
+/* ---------- slide size: Story 9:16 or feed post 3:4 ---------- */
+function setShape(v,quiet){SHAPE=v=='post'?'post':'story';try{localStorage.setItem('exposed-shape',SHAPE)}catch(e){}
+  document.querySelectorAll('#shape [data-shape]').forEach(b=>b.setAttribute('aria-checked',b.dataset.shape==SHAPE));
+  $('strip').classList.toggle('post',POST());if(!quiet){drawSlides();scale()}}
+$('shape').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(b&&!busy)setShape(b.dataset.shape)});
+$('shape').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();setShape(POST()?'story':'post');document.querySelector(`#shape [data-shape=${SHAPE}]`).focus()}});
+setShape(SHAPE,true);if(POST()){drawSlides();scale()}
+
 /* ---------- film log: kept in this browser, feeds the Exposed tab ---------- */
 const LKEY='exposed-log-v1';
 let L;try{L=JSON.parse(localStorage.getItem(LKEY))}catch(e){}

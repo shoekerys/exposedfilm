@@ -9,6 +9,7 @@ Spotify Wrapped, but for film photography. Type in your year of analog shooting 
 ## What it does
 
 - **Exposed tab:** add the cameras, film, labs and places from your year, plus an optional fav shot and biggest miss. The slides update as you type, and you can remove any slide you don't want.
+- **Two sizes:** download your slides as Stories (9:16) or as a feed carousel (3:4).
 - **Film log tab:** log each roll, sheet or instant pack as you shoot it: format, date, stock, ISO, film type, frames, camera, lab, place, shop, status and notes. At the end of the year, one button fills in the Exposed tab from your log.
 - **Any format:** 110, APS, half-frame, 126, disposables, 35mm, 127, 120, 220, 620, Instax Mini, Square and Wide, Polaroid, peel-apart, 4×5, 5×7, 8×10, Super 8, 16mm, plus your own custom formats.
 - **Any film type:** colour negative, slide (E-6), black and white, infrared, redscale, cine (ECN-2) and experimental. Typing a known stock sets its type and ISO.
