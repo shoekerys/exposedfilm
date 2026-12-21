@@ -1,8 +1,2 @@
 [build]
   publish = "."
-
-# Keep the site out of search engines. People with the link can still open it.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow, noarchive"

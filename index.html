@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://exposedfilm.me/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -480,7 +480,7 @@ input[data-pk$='.film'],input[data-pk$='.cam']{padding-right:36px;background-ima
 .bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}.bars b{display:block;height:100%;width:0;background:#fff}
 .close{position:absolute;bottom:16px;right:14px;z-index:4;min-height:44px;min-width:44px;border-radius:22px;border:0;background:rgba(0,0,0,.55);color:#fff;font-weight:900}
 .tap{position:absolute;top:0;bottom:0;z-index:2;border:0;background:transparent}
-.s{width:1080px;height:1920px;box-sizing:border-box;padding:80px 70px 90px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-family:Archivo,sans-serif;position:relative;color:#17130F}
+.s{width:1080px;height:1920px;box-sizing:border-box;padding:170px 70px 180px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-family:Archivo,sans-serif;position:relative;color:#17130F}
 .s h1,.s p{font-family:inherit}
 .s *{box-sizing:content-box;min-width:auto}
 .s{line-height:normal;letter-spacing:normal;text-align:left;text-wrap:balance}
@@ -664,8 +664,8 @@ const MONO="font-family:'Space Mono',monospace;font-weight:700";
 const lab=f=>f.label.replace(/ \(.*\)$/,'');
 const A=(d,extra='')=>`class="a" style="animation-delay:${d}s;position:relative;${extra}"`;
 const STAR=(sz,fill,pos)=>`<svg class="spin" aria-hidden="true" width="${sz}" height="${sz}" viewBox="0 0 24 24" style="position:absolute;${pos}"><path d="M12 0C12.8 8 16 11.2 24 12C16 12.8 12.8 16 12 24C11.2 16 8 12.8 0 12C8 11.2 11.2 8 12 0Z" fill="${fill}"/></svg>`;
-const top=(i,pill,left)=>`<div ${A(.1,`${i==10?'margin-bottom:40px;':'margin-bottom:110px;'}display:flex;justify-content:space-between;align-items:center;${MONO};font-size:26px;letter-spacing:3px`)}><span>${left??'EXPOSED ’'+esc(yy())}</span><span style="background:${pill[0]};color:${pill[1]};padding:10px 22px;border-radius:40px">${pn(i-1)}</span></div>`;
-const foot=(d,r,just)=>`<div ${A(d,`margin-top:172px;display:flex;justify-content:${just||'space-between'};${just?'gap:28px;':''}${MONO};font-size:24px;letter-spacing:3px`)}><span>#EXPOSED${esc(D.year)}</span><span>${r}</span></div>`;
+const top=(i,pill,left)=>`<div ${A(.1,`${i==10?'margin-bottom:40px;':'margin-bottom:60px;'}display:flex;justify-content:space-between;align-items:center;${MONO};font-size:26px;letter-spacing:3px`)}><span>${left??'EXPOSED ’'+esc(yy())}</span><span style="background:${pill[0]};color:${pill[1]};padding:10px 22px;border-radius:40px">${pn(i-1)}</span></div>`;
+const foot=(d,r,just)=>`<div ${A(d,`margin-top:70px;display:flex;justify-content:${just||'space-between'};${just?'gap:28px;':''}${MONO};font-size:24px;letter-spacing:3px`)}><span>${just?'':'#EXPOSED'+esc(D.year)+'\u00a0· '}EXPOSEDFILM.ME</span><span>${r}</span></div>`;
 const BARS=[3,1,2,1,4,1,1,3,2,1,1,4,2,1,3,1,2,2,1,4,1,2,1,3];
 const barcode=h=>`<div style="display:flex;gap:5px;height:${h}px">${BARS.map(w=>`<div style="width:${w*3}px;background:#17130F"></div>`).join('')}</div>`;
 const none=c=>`<div style="font-size:40px;font-weight:600;opacity:.75;color:${c||'inherit'}">Nothing added yet.</div>`;
@@ -720,7 +720,7 @@ function slides(st){
     ${second?`<div style="width:200px;height:200px;border-radius:50%;background:#2B44C6;color:#F5ECD7;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);flex-shrink:0;border:6px solid #F5ECD7;margin-left:-46px;margin-top:90px"><span style="font-size:${String(second[0]).length>3?70:92}px;font-weight:900;font-stretch:62%;line-height:.9">${second[0]}</span><span style="font-size:26px;font-weight:800;font-stretch:125%;letter-spacing:2px">${second[1]}</span></div>`:''}</div>
     <div style="background:#17130F;color:#F5ECD7;padding:32px 36px;display:flex;flex-direction:column;gap:10px;border-radius:14px"><span style="${MONO};font-size:26px;letter-spacing:3px;color:#F7B500">FORMATS LOADED</span><span style="font-size:${F.length<=5?46:F.length<=7?38:32}px;font-weight:800;font-stretch:110%;line-height:1.1">${fl||'—'}</span></div>
   </div>
-  <div ${A(.46,'display:flex;justify-content:space-between;align-items:flex-end')}><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:52px;font-weight:900;font-stretch:125%">${H}</span><span style="${MONO};font-size:24px;letter-spacing:3px">TAP TO DEVELOP ▸</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${barcode(84)}<span style="${MONO};font-size:20px;letter-spacing:3px">DX ${yr}\u00a0· 36 EXP</span></div></div>
+  <div ${A(.46,'display:flex;justify-content:space-between;align-items:flex-end')}><div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:52px;font-weight:900;font-stretch:125%">${H}</span><span style="${MONO};font-size:24px;letter-spacing:3px">TAP TO DEVELOP ▸</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${barcode(84)}<span style="${MONO};font-size:20px;letter-spacing:3px">EXPOSEDFILM.ME</span></div></div>
 </div>`;
 
   /* 2 rolls */
@@ -745,7 +745,7 @@ function slides(st){
   ${st.rolls?`<p ${A(.46,'margin:0;font-size:42px;line-height:1.3;font-weight:600;text-wrap:pretty')}>Give or take a few blank frames.</p>`:''}
   <div ${A(.58,'margin-top:62px;display:flex;flex-direction:column;gap:22px')}>
     <div style="display:flex;flex-direction:column;gap:8px;margin:0 -70px"><div style="height:16px;background:#F26A1B"></div><div style="height:16px;background:#E4372B"></div><div style="height:16px;background:#B8318A"></div><div style="height:16px;background:#2B44C6"></div></div>
-    <div style="display:flex;justify-content:space-between;${MONO};font-size:24px;letter-spacing:3px"><span>#EXPOSED${yr}</span><span>TAP TO DEVELOP ▸</span></div>
+    <div style="display:flex;justify-content:space-between;${MONO};font-size:24px;letter-spacing:3px"><span>#EXPOSED${yr}\u00a0· EXPOSEDFILM.ME</span><span>TAP TO DEVELOP ▸</span></div>
   </div>
 </div>`;
 
@@ -916,7 +916,7 @@ function slides(st){
       <div style="display:flex;align-items:flex-end;gap:24px"><span style="font-size:${String(prim.n).length>2?300:380}px;line-height:.8;font-weight:900;font-stretch:62%;color:#E4372B;letter-spacing:-8px">${prim.n}</span><span style="font-size:84px;line-height:1;font-weight:900;font-stretch:125%;padding-bottom:14px">${prim.lw}</span></div>
       ${ex.length?`<span style="font-size:${ex.length>2?38:44}px;line-height:1.1;font-weight:900;font-stretch:115%;margin-top:10px">${ex.map(x=>`<span style="white-space:nowrap">${x}</span>`).join('\u00a0· ')}</span>`:''}</div>
     <div ${A(.34,'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px')}>${tiles.map(([k,v,c])=>`<div style="background:${c[0]};color:${c[1]};border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;gap:8px"><span style="${MONO};font-size:26px;letter-spacing:2px${c[0]=='#17130F'?';color:#F7B500':''}">${k}</span><span style="font-size:${String(v).length>24?56:72}px;line-height:.95;font-weight:900;font-stretch:62%">${esc(v)}</span></div>`).join('')}</div>
-    <div ${A(.46,'display:flex;justify-content:space-between;align-items:flex-end')}><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:52px;font-weight:900;font-stretch:125%;font-style:italic">${H||'#EXPOSED'+yr}</span><span style="${MONO};font-size:26px;letter-spacing:2px">${H?'#EXPOSED'+yr+'\u00a0· ':''}${D.shop?'FILM FROM '+esc(D.shop.toUpperCase()):st.total+' FRAMES'}</span></div>${barcode(90)}</div>
+    <div ${A(.46,'display:flex;justify-content:space-between;align-items:flex-end')}><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:52px;font-weight:900;font-stretch:125%;font-style:italic">${H||'#EXPOSED'+yr}</span><span style="${MONO};font-size:26px;letter-spacing:2px">${H?'#EXPOSED'+yr+'\u00a0· ':''}${D.shop?'FILM FROM '+esc(D.shop.toUpperCase()):st.total+' FRAMES'}</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${barcode(90)}<span style="${MONO};font-size:20px;letter-spacing:3px">EXPOSEDFILM.ME</span></div></div>
   </div>
   <div class="f" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column-reverse"><div style="height:22px;background:#F7B500"></div><div style="height:22px;background:#F26A1B"></div><div style="height:22px;background:#E4372B"></div><div style="height:22px;background:#B8318A"></div><div style="height:22px;background:#2B44C6"></div></div>
 </div>`;
@@ -939,7 +939,7 @@ function slides(st){
       <span style="align-self:flex-start;background:${c[0]};color:${c[1]};padding:8px 18px;border-radius:40px;${MONO};font-size:26px;letter-spacing:2px">${l}</span>
       <img src="${D[k].img}" alt="" style="width:${w}px;height:${h}px;display:block;border-radius:10px;object-fit:cover">
       ${cap||meta?`<div style="display:flex;flex-direction:column;gap:6px">${cap?`<span style="font-size:${cap.length>30?cs-6:cs}px;line-height:1.05;font-weight:900;font-stretch:115%">${esc(cap)}</span>`:''}${meta?`<span style="${MONO};font-size:24px;letter-spacing:1px">${esc(meta.toUpperCase()).replace(/(?<!·) /g,'\u00a0')}</span>`:''}</div>`:''}</div>`}).join('')||`<div style="height:900px;width:100%;box-sizing:border-box;border:5px dashed #17130F;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;text-align:center;padding:40px">Add your fav shot and biggest miss in the form.</div>`}</div>
-  ${foot(.46,'TAP TO DEVELOP ▸')}
+  ${foot(.46,'TAP TO DEVELOP ▸','flex-end')}
 </div>`;
   return[s1,s2,s3,s4,s5,s6,s7,s8,sP,s9]}
 

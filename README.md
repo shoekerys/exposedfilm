@@ -26,7 +26,7 @@ It's one static page with no build step and no dependencies to install.
 1. Download or clone this repository.
 2. Serve the folder with any static web server, for example `python3 -m http.server` and then open `http://localhost:8000`. Opening `index.html` straight from your disk mostly works too, but downloads work best from a server.
 
-To put your own copy online, drag the folder onto [Netlify Drop](https://app.netlify.com/drop), or connect this repository to Netlify, GitHub Pages or any static host. `netlify.toml` asks search engines not to index the site; delete it if you want yours to show up in search results.
+To put your own copy online, drag the folder onto [Netlify Drop](https://app.netlify.com/drop), or connect this repository to Netlify, GitHub Pages or any static host. If you host your own copy, change the address in `robots.txt`, `sitemap.xml` and the `canonical` and `og:` tags in `index.html`.
 
 ## Files
 
